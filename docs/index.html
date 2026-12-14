@@ -1,0 +1,530 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GateBite · Gate delivery</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f6f8;color:#17243c;font:15px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{background:white;border-bottom:1px solid #dde2e8}nav,main{max-width:1152px;margin:auto;padding:0 28px}nav,.row,article{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:76px}a{color:inherit;text-decoration:none;font-weight:650}nav a{padding:10px 15px;border-radius:24px}nav .active{background:#e4f5ef;color:#076653}.brand{font-size:25px;font-weight:850;letter-spacing:-1.2px;display:flex;align-items:center;gap:9px}.brand i,.num{display:inline-grid;place-items:center;background:#b4f467;color:#132238;border-radius:12px;width:38px;height:38px;font-style:normal}main{padding-top:28px;padding-bottom:48px}form,.card,dialog{background:white;border:1px solid #dee3eb;padding:24px;border-radius:22px;color:inherit}#trip,.dark{background:#142642;color:white;border:none;padding:28px}h1,h2,h3,p{margin:0}h1{letter-spacing:-1.2px;font-size:clamp(25px,4vw,35px)}h2{font-size:21px;letter-spacing:-.65px}h3{font-size:17px;letter-spacing:-.3px}small,.muted{color:#5c6b82;font-size:13px}.dark small,#trip small{color:#c0d1ea}label{display:block;font-weight:600;font-size:13px}input,select,button{font:inherit;border:none;border-radius:11px;padding:13px;color:inherit}input,select{display:block;width:100%;min-width:0;background:#f4f6f9;color:#17243c;margin-top:6px;font-size:16px;font-weight:500;border:1px solid #dfe4ee}button{background:#162943;color:white;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.12)}button:disabled{opacity:.5;cursor:default}.green{background:#b4f467;color:#142642}.ghost{background:#eef3f6;color:#162943}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.wide{grid-column:span 2}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin:20px 0}.stack{display:grid;gap:12px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.8px;color:#aee97f}.loc{border:1px solid #50627e;display:flex;align-items:center;gap:7px;font-size:13px}.loc:before{content:'◎';font-size:20px}.loc.yes:before{content:'✓';color:#b4f467}.loc.no:before{content:'!';color:#ffba83}#geoMsg{display:block;margin-top:6px}#map{background:#eef2f7;border-radius:15px;margin:16px 0 10px;overflow:hidden}svg{display:block;width:100%}svg g{cursor:pointer}.num{width:32px;height:32px;background:#e4f5ef;color:#076653;flex-shrink:0}#shops button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:white;color:inherit;padding:14px 4px;border-top:1px solid #e3e8ef;border-radius:0}#shops button:hover,#shops .chosen{background:#f1faf4}#shops b{margin-left:auto;white-space:nowrap}small{font-weight:450}#shops small{display:block;margin-top:3px}#shops{margin-top:14px}.pill{display:inline-block;background:#eef2f8;color:#455471;border-radius:30px;padding:6px 11px;font-weight:600;font-size:12px}.search{display:grid;grid-template-columns:1fr 120px auto;gap:12px;align-items:end;margin:16px 0}.search button{min-height:48px}#foods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}article{border:1px solid #e0e6ef;border-radius:14px;padding:16px}article>div{flex:1}article.pick{background:#f0ffeb;border-color:#77b66b}article button{white-space:nowrap}dialog{width:min(94%,410px)}dialog::backdrop{background:#142642aa}dialog p{margin:16px 0}#past article{margin-top:12px}.dark h1{font-size:48px}.dark p{margin:10px 0 24px}.foot{margin-top:20px;text-align:center}#saved{color:#087459}button:focus-visible,a:focus-visible{outline:3px solid #3c8df5}#pass{margin-bottom:16px}#pass:empty{display:none}[hidden]{display:none!important}
+@media(max-width:820px){.split,#foods{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.search{grid-template-columns:1fr 1fr}.search label:first-child{grid-column:span 2}nav,main{padding:14px}.card,form,#trip,.dark{padding:17px}.row{flex-wrap:wrap}.brand{font-size:21px}.brand i{width:30px;height:30px}nav a{font-size:13px;padding:10px}nav{height:66px}#points{display:none}article{padding:11px;gap:8px}#shops b{font-size:13px}.grid>*{min-width:0}#shops button{gap:6px}}
+.wideMap{grid-column:1/-1}.wideMap+.card{grid-column:1/-1}.wideMap #map{overflow:auto}.wideMap svg{min-width:650px}.mapcap{background:#e2eaf2;font-size:11px;letter-spacing:1.4px;padding:9px 14px;font-weight:700;color:#345370}#legend a{color:#08745e}#map g:hover rect,#map g:focus rect{stroke:#139470;stroke-width:4}#map svg{touch-action:manipulation}.split{align-items:start}#map g:hover{opacity:.82}#chat{margin-top:18px;border-top:4px solid #12836e}#composer{padding:6px;display:flex;gap:6px;border-radius:15px}#ask{margin:0;flex:1;background:white;border:0}#chat small{display:block;margin-top:7px}#thread{max-height:450px;overflow:auto;overscroll-behavior:contain;margin:15px 0} .whyBox{border-left:3px solid #14836b;padding:4px 12px;margin:10px 0 4px;max-width:480px;font-size:14px}.whyBox strong{color:#076653}.whyBox p{margin:4px 0}.whyBox small{display:block;margin-top:4px}#thread{max-height:450px}.bubble{width:fit-content;max-width:90%;border-radius:16px 16px 16px 3px;background:#eef3f7;padding:12px 16px;margin-bottom:10px;overflow-wrap:anywhere}.mine{margin-left:auto;background:#142642;color:white;border-radius:16px 16px 3px 16px}#suggestions,.mealcard{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}#suggestions button{background:#e3f6ee;color:#086251;font-size:13px;padding:9px 12px;border-radius:22px}.mealcard button{padding:9px 12px;font-size:13px}.mealcard{color:#076653}#send{white-space:nowrap}#clearChat{font-size:13px;padding:10px}#chat h2{font-size:20px}</style>
+<header><nav><div class=brand><i aria-hidden=true><svg viewBox="0 0 32 32"><path d="M5 16 27 5 18 27 14 18Z" fill="currentColor"/><path d="m14 18 8-8" stroke="#ffcb5b" stroke-width="2"/></svg></i>GateBite</div><div><a id=homeLink href="#home">Dining</a><a id=ordersLink href="#orders">Orders</a> <a id=profileLink href="#profile">Profile</a></div></nav></header>
+<main>
+<section id=home>
+<div id=pass></div>
+<form id=trip>
+<div class=row><div><div class=eyebrow>FLIGHT DETAILS</div><h1>Where to?</h1></div><button type=button class=loc id=loc>Check location</button></div>
+<small id=geoMsg role=status>Airport selected manually. Check location on the device you're using.</small>
+<div class=scanPanel>
+<div class=row style="flex-wrap:wrap;gap:8px"><button type=button id=scanPass class=green>Scan boarding pass</button><button type=button id=samplePass style="border:1px solid #8293ab">Try sample</button></div>
+<input type=file id=passFile accept="image/png,image/jpeg,image/webp" style="display:none">
+<small id=scanNote role=status style="display:block;margin-top:10px">Choose a screenshot or photo. Text recognition runs on this device.</small>
+<div id=reviewPass hidden><img id=passImage alt="Selected boarding pass" style="display:block;max-width:100%;max-height:210px;border-radius:10px;margin:12px auto"><p id=readout style="line-height:1.6;margin:12px 0"></p>
+<button type=button class=green id=applyPass>Fill itinerary</button> <button type=button id=discardPass>Dismiss</button></div>
+</div>
+<div class=grid>
+<label class=wide>Departure airport<select id=airport></select></label>
+<label>Flight number<input id=flight value="GB 214" required maxlength=10 pattern="[a-zA-Z0-9 ]{2,10}"></label>
+<label>Flying to<input id=dest value=JFK required maxlength=32 placeholder="City or airport"></label>
+<label>Terminal / concourse<select id=term></select></label><label>Pickup gate<select id=gate></select></label>
+<label class=wide>Minutes until boarding<input id=mins type=number min=1 max=720 value=35 required></label>
+</div>
+<div class=row><small id=summary></small><button class=green>Browse dining →</button></div></form>
+<div id=dining>
+<div id=boardingStrip hidden><div class=row><div><small class=eyebrow id=flightTag></small><h2 id=gateSummary></h2></div><button type=button id=changeTrip class=ghost>Edit trip</button></div></div>
+<div id=shortcuts><button type=button data-section=chat>Ask</button><button type=button data-section=mapCard>Explore</button><button type=button data-section=meal>Menu</button></div>
+<div class=card id=chat>
+<div class=row><h2 id=chatHeading>GateBite AI</h2><button type=button class=ghost id=clearChat>New chat</button></div>
+<small id=context></small>
+<div id=thread role=log aria-live=polite></div>
+<div id=suggestions></div>
+<form id=composer><input id=ask maxlength=350 autocomplete=off placeholder="Ask about a meal or follow up…" aria-label="Message GateBite AI" required><button id=send>Send ↑</button></form>
+<small>Delivery and payment are simulated. Confirm allergens with the restaurant.</small>
+</div>
+
+<div class=split>
+<div class=card id=mapCard><div class=row><h2 id=mapTitle>Terminal map</h2><span class=pill id=gateTag></span><button id=zoom class=ghost hidden>Expand ↗</button></div><div id=map></div><small id=legend>Illustrative layout · Select a numbered stop to see its menu. Dashed lines show delivery routes.</small></div>
+<div class=card><div class=row><h2>Restaurants</h2><button class=ghost id=all>All menus</button></div><p id=countLabel style="margin-top:12px;font-weight:650"></p><small id=directoryNote></small><label class="sampleControl"><input type=checkbox id=examples> Include unverified demo menus</label><div id=jump></div><input type=search id=findShop aria-label="Filter restaurants" placeholder="Restaurant, item or gate" hidden><div id=shops style="max-height:520px;overflow:auto"></div></div>
+</div>
+<form id=meal><div class=row><h2 id=menuTitle>Find your meal</h2><span class=pill>$3 delivery included</span></div>
+<div class=search><label>Quick menu search<input id=q placeholder="Search published items" maxlength=400></label><label>Budget ($)<input id=cap type=number min=1 max=500 value=35 required></label><button>Search</button></div>
+<small id=info role=status></small><div id=foods></div></form></div>
+</section>
+<section id=orders hidden><div id=live></div><div class=card id=archive><a href="#robot">Preview robot delivery →</a><h2>Order history</h2><div id=past></div></div>
+</section><section id=profile hidden>
+<style>
+#profile{max-width:560px;margin:18px auto}#profile .row{flex-wrap:wrap;gap:10px}
+#profile .stack{gap:16px}#profile .dark{margin:18px 0;display:grid;gap:12px}
+#profile #balance{font-size:40px;margin:0}#profile progress{margin:0;accent-color:#b4f467}
+#profile .foot{margin:14px 0}#login{max-width:420px;margin:32px auto}#login p,#profile small{line-height:1.5}
+</style>
+<form id=login class=stack>
+<div class=eyebrow>GATEBITE REWARDS</div><h2 id=loginTitle>Sign in</h2>
+<p>Earn 1 point per $1 spent. Get free delivery for 25 points.</p>
+<label>Email<input type=email id=email required autocomplete=username maxlength=120></label>
+<label>Password<input id=password type=password minlength=8 required autocomplete=current-password placeholder="At least 8 characters"></label>
+<button id=access class=green>Sign in</button><button type=button class=ghost id=switchMode>Create account</button>
+<small id=notice role=status></small><small>Local demo account on this browser only. Use a demo password.</small>
+</form>
+<div id=member hidden>
+<div class=row><h1 id=greeting>Profile</h1><button class=ghost id=logout>Sign out</button></div>
+<small id=identity></small>
+<div class="card dark"><div class=eyebrow>GATEBITE REWARDS</div><h2 id=balance></h2>
+<progress id=meter max=25 aria-label="Points toward free delivery"></progress><b id=progress></b>
+<p>Earn 1 point per $1 spent, including delivery. Points post at pickup. Use 25 points at checkout for free delivery.</p></div>
+<form id=preferences class=stack><div class=row><h2>Settings</h2><a href="#orders">Order history →</a></div>
+<label>First name<input id=first maxlength=32 autocomplete=given-name></label>
+<label>Home airport<select id=base></select></label>
+<label>Payment method<select id=payment><option>Apple Pay</option><option>Credit card</option></select></label>
+<small>Simulated checkout only. No payment details are stored.</small>
+<label>Food preferences<input id=pref maxlength=180 placeholder="Vegetarian, easy to carry"></label>
+<div class=row><button>Save settings</button><small id=saved role=status></small></div></form>
+<p class=foot><button id=newTrip class=green>Start from home airport →</button></p>
+<details><summary>Manage account</summary><button id=reset class=ghost>Delete local account</button></details>
+</div></section>
+<p class=foot><small>Simulated airport service · Sample gates, restaurants and delivery times · No real charges</small></p>
+<dialog id=ticket></dialog>
+</main>
+<script src="lax.js"></script><script src="airport.js"></script><script src="qrcode.js"></script><script>
+const $=id=>document.getElementById(id), airports={LAX:['Los Angeles',33.9425,-118.408,'1 2 3 4 5 6 7 8 B W'],SEA:['Seattle–Tacoma',47.4502,-122.3088,'A B C D N S'],JFK:['New York',40.6399,-73.7787,'8 1 4 5 6']},shops=['Olive & Rye','Daybreak','West Grill'],names=['Wraps & greens','Coffee & breakfast','Grill & bowls']
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let data=JSON.parse(localStorage.getItem('gatebite2')||'null')||{points:0,orders:[],base:'LAX'},rev=0,geo=0,filter='',trip,menu=[],pos=[],gateX
+const vault='gatebite.members.',session='gatebite.session'
+let user='',key=null,writing=Promise.resolve(),creating=false
+const encode=b=>btoa(String.fromCharCode(...new Uint8Array(b)))
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+const utf=s=>new TextEncoder().encode(s)
+async function derive(password,salt){
+ const raw=await crypto.subtle.importKey('raw',utf(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:decode(salt),iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},true,['encrypt','decrypt'])
+}
+let salt
+function save(){
+ account()
+ if(!user){localStorage.setItem('gatebite2',JSON.stringify(data));return}
+ const snapshot=utf(JSON.stringify(data)),iv=crypto.getRandomValues(new Uint8Array(12))
+ const id=vault+user,secret=key,s=salt
+ writing=writing.then(async()=>{
+ const bytes=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,snapshot))
+ let text='';for(let i=0;i<bytes.length;i+=24000)text+=encode(bytes.slice(i,i+24000))
+ localStorage.setItem(id,JSON.stringify({salt:s,iv:encode(iv),text}))
+ })
+ return writing
+}
+function mode(){
+ $('access').textContent=$('loginTitle').textContent=creating?'Create account':'Sign in'
+ $('switchMode').textContent=creating?'Back to sign in':'Create account'
+ $('password').autocomplete=creating?'new-password':'current-password'
+ $('notice').textContent=creating?'Your guest orders and any existing points will move into this account.':''
+}
+$('switchMode').onclick=()=>{creating=!creating;mode()}
+async function unlock(email,secret,record){
+ const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(record.iv)},secret,decode(record.text))
+ data=JSON.parse(new TextDecoder().decode(decrypted));user=email;key=secret;salt=record.salt
+}
+$('login').onsubmit=async e=>{
+ e.preventDefault()
+ const email=$('email').value.trim().toLowerCase(),record=JSON.parse(localStorage.getItem(vault+email)||'null')
+ if(creating&&record||!creating&&!record){$('notice').textContent=creating?'Account already exists. Sign in instead.':'No local account found. Choose Create account.';return}
+ if(data.live&&!creating){$('notice').textContent='Collect your guest order before switching accounts.';return}
+ $('access').disabled=$('switchMode').disabled=true
+ try{
+ const s=record?.salt||encode(crypto.getRandomValues(new Uint8Array(16)))
+ const secret=await derive($('password').value,s)
+ if(record)await unlock(email,secret,record)
+ else{
+ user=email;key=secret;salt=s;delete data.club;data.payment='Apple Pay'
+ if(data.live)data.live.earned=Math.floor(data.live.paid)
+ await save();localStorage.removeItem('gatebite2')
+ }
+ sessionStorage.setItem(session,JSON.stringify([email,encode(await crypto.subtle.exportKey('raw',secret))]))
+ $('login').reset();$('notice').textContent='';start();page()
+ }catch(err){$('notice').textContent=err.name==='OperationError'?'Incorrect password. Try again.':'Unable to open account. Check browser storage.'}
+ finally{$('access').disabled=$('switchMode').disabled=false}
+}
+async function exitAccount(remove){
+ await writing
+ if(remove)localStorage.removeItem(vault+user)
+ sessionStorage.removeItem(session);location.reload()
+}
+$('logout').onclick=()=>exitAccount(false)
+async function boot(){
+ try{
+ const [email,raw]=JSON.parse(sessionStorage.getItem(session)||'[]')
+ if(email)await unlock(email,await crypto.subtle.importKey('raw',decode(raw),'AES-GCM',true,['encrypt','decrypt']),JSON.parse(localStorage.getItem(vault+email)))
+ }catch{sessionStorage.removeItem(session)}
+ start();page()
+}
+function options(id,values){$(id).replaceChildren(...values.map(v=>new Option(airports[v]?v+' · '+airports[v][0]:v,v)))}
+for(let id of ['airport','base'])options(id,Object.keys(airports))
+function gates(){let t=$('term').value;const a=$('airport').value
+ if(remote(a)&&a!=="LAX"){options('gate',gateSets[a][t]||[]);return}
+ if($('airport').value==='LAX'){
+ options('gate',Object.keys(lax.gates[t]).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})))
+ if(t==='4')$('gate').value='45'
+ return
+ }options('gate',[5,2,3,4,6,7,8,9].map(n=>t+n))}
+function terminals(){geo++;$('loc').className='loc';$('loc').textContent='Check location';$('geoMsg').textContent='Manual selection · Location sharing is optional.';options('term',airports[$('airport').value][3].split(' '));if($('airport').value==='LAX'){
+ for(let o of $('term').options){o.textContent=({5:'5 · Closed',B:'B · Tom Bradley',W:'B · West Gates'})[o.value]||o.value;o.disabled=o.value==='5'}
+ $('term').value='1'
+ }gates()}
+$('airport').onchange=()=>{terminals();if($('dest').value.trim().toUpperCase()===$('airport').value)$('dest').value=''};$('term').onchange=gates
+$('loc').onclick=()=>{
+ let v=++geo,a=$('airport').value,[,lat,lon]=airports[a]
+ function status(msg,detail,c=''){if(v!==geo)return;$('loc').textContent=msg;$('loc').className='loc '+c;$('geoMsg').textContent=detail}
+ status('Checking…','Checking approximate airport proximity on this device.')
+ const fail=()=>status('Retry location','Location unavailable. Check browser permissions or select your airport manually.','no')
+ if(!navigator.geolocation)return fail()
+ navigator.geolocation.getCurrentPosition(({coords:c})=>{
+ let dist=Math.hypot(c.latitude-lat,(c.longitude-lon)*Math.cos(lat*Math.PI/180))*111000
+ let accuracy=Math.round(c.accuracy),near=dist+accuracy<4000&&accuracy<=1000,far=dist-accuracy>4000
+ status(near?'Near '+a:far?'Away from '+a:'Location uncertain','Device accuracy ±'+accuracy+' m · Approximate 4 km airport check only. Confirm your gate manually.',near?'yes':'no')
+ setTimeout(()=>{if(v===geo)status('Recheck location','Location check expired.')},300000)
+ },fail,{enableHighAccuracy:true,timeout:10000,maximumAge:30000})
+}
+function editTrip(){
+ $('boardingStrip').hidden=true;$('trip').hidden=false;$('trip').scrollIntoView({block:'start'})
+}
+$('changeTrip').onclick=editTrip
+for(const button of $('shortcuts').children)button.onclick=()=>$(button.dataset.section).scrollIntoView({behavior:'smooth'})
+function configure(){
+ viewPanel('browse');$('zones').replaceChildren();$('floor').replaceChildren();$('floor').removeAttribute('data-key')
+ const airport=$('airport').value,term=$('term').value,gate=$('gate').value,minutes=+$('mins').value
+ gateX=60+50*(Number(gate.slice(-1))-2)
+ const shift=(Object.keys(airports).indexOf(airport)+$('term').selectedIndex)%3
+ shops.splice(0,shops.length,'Olive & Rye','Daybreak','West Grill');if(airport==="LAX")shops.push(...lax.shops[term].slice(3).map(v=>v[0]))
+ pos=shops.map((s,i)=>80+160*((i+shift)%3))
+ trip={airport,term,gate,minutes,flight:$('flight').value.trim().toUpperCase(),dest:$('dest').value.trim().toUpperCase(),transit:pos.map(x=>Math.round(Math.abs(gateX-x)/60))}
+ if(airport==='LAX'){
+ const [gx,gy]=lax.gates[term][gate]
+ trip.transit=lax.shops[term].slice(0,3).map((_,i)=>Math.min(15,Math.ceil(routeFor(trip,i).length/65)))
+ }
+ $('browse').querySelector('h2').textContent='Dining at '+airport
+ $('flightTag').textContent=airport+' → '+trip.dest+' · '+trip.flight
+ $('gateSummary').textContent='Gate '+gate+' · Boarding in '+minutes+' min'
+ $('summary').textContent=airport+' → '+trip.dest+' · Gate '+gate+' · '+Math.max(0,minutes-8)+' min for delivery after an 8 min buffer'
+ $('dining').hidden=false;filter='';menu=[];restaurantIndex=-1
+ $('findShop').value='';$('findShop').hidden=!remote()
+ $('mapCard').classList.remove('wideMap')
+ $('ask').setAttribute('aria-label',remote()?'Find an item':'Message GateBite AI');$('chatHeading').textContent='Ask GateBite'
+ if(remote()){loadArea(term);return}
+ clearChat();search()
+}
+$('trip').oninput=()=>{rev++;$('dining').hidden=true;$('summary').textContent='Update your itinerary to refresh delivery options.'}
+$('trip').onsubmit=e=>{e.preventDefault();if(!$('flight').value.trim()||!$('dest').value.trim()||$('dest').value.trim().toUpperCase()===$('airport').value){$('summary').textContent='Enter a flight and a different destination.';return}configure();$('trip').hidden=true;$('boardingStrip').hidden=false;$('dining').scrollIntoView({behavior:'smooth'})}
+function pickShop(i){viewPanel("meal");if(remote())return selectVenue(i);filter=i<0?'':shops[i];clearChat();search();$('meal').scrollIntoView({behavior:'smooth'})}
+$('zoom').onclick=()=>{
+ const wide=$('mapCard').classList.toggle('wideMap')
+ $('zoom').textContent=wide?'Collapse ↙':'Expand ↗'
+ $('mapCard').scrollIntoView({block:'start'})
+}
+$('findShop').oninput=()=>drawDirectory()
+$('all').onclick=()=>pickShop(-1)
+$('meal').onsubmit=e=>{e.preventDefault();search()}
+$('meal').oninput=e=>{if(e.target===$('cap'))clearChat();rev++;$('foods').replaceChildren();$('info').textContent='Select Search to update.'}
+async function search(){
+ rev++;return remoteSearch()
+}
+const modal=$('ticket')
+function show(content){modal.innerHTML=content+' <button class=ghost id=close>Close</button>';$('close').onclick=()=>modal.close();modal.showModal()}
+function buy(r){
+ if(data.live){location.hash='orders';return}
+ if(r.eligible===false||r.eta+8>trip.minutes)return
+ show('<div class=eyebrow>IN-APP CHECKOUT</div><h2 style="margin-top:10px">'+esc(r.name)+'</h2><p>'+esc(r.shop)+'<br><small>Pickup at Gate '+trip.gate+' · Ready in '+r.eta+' min</small></p><div class=row>Subtotal <b>$'+(r.total-3).toFixed(2)+'</b></div><div class=row>Delivery <b id=fee>$3</b></div>'+(user&&data.points>=25?'<label><input type=checkbox style="width:auto;display:inline" id=use> Redeem 25 points for free delivery</label>':'')+'<div class="row due">Total due <b id=due></b></div><label>Payment method<select id=tender><option>Apple Pay</option><option>Credit card</option></select></label><p><small id=earn></small></p><button class=green id=place></button><small class=hint>Simulated payment · No charge. Scan your pass at the gate kiosk to collect your order.</small>')
+ $('tender').value=data.payment==='Credit card'?'Credit card':'Apple Pay'
+ function recalc(){
+ const total=+(r.total-($('use')?.checked?3:0)).toFixed(2)
+ $('fee').textContent=total===r.total?'$3':'Free';$('due').textContent='$'+total
+ $('place').textContent='Simulate payment · $'+total.toFixed(2)
+ $('earn').textContent=user?'Earn '+Math.floor(total)+' points on collection.':'Sign in before ordering to earn points.'
+ }
+ if($('use'))$('use').onchange=recalc
+ recalc()
+ $('place').onclick=async()=>{
+ if(data.live)return
+ $('place').disabled=true
+ const used=$('use')?.checked?25:0
+ const order={...trip,...r,tender:$('tender').value,paid:+(r.total-(used?3:0)).toFixed(2),earned:user?Math.floor(r.total-(used?3:0)):0,used,at:Date.now(),code:crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),person:data.first||'Guest'}
+ data.points-=used;data.live=order
+ modal.close();save();location.hash='orders'
+ }
+}
+function account(){
+ $('login').hidden=!!user;$('member').hidden=!user
+ $('identity').textContent=user;$('greeting').textContent=data.first&&user?'Hi, '+data.first:'Profile'
+ $('meter').value=Math.min(25,data.points)
+ $('balance').textContent=data.points+(data.points===1?' point':' points')
+ $('progress').textContent=data.points>=25?'Free delivery available at checkout.':(25-data.points)+' points until your next free delivery.'
+ $('pass').innerHTML=data.live?'<a class=pill href="#orders">Active order · View pickup pass →</a>':''
+ $('ordersLink').textContent=data.live?'Orders •':'Orders'
+}
+function historyList(){
+ $('past').innerHTML=data.orders.map(o=>'<article><div><small>'+new Date(o.at).toLocaleDateString()+' · '+o.airport+' / Gate '+o.gate+'</small><h3>'+o.name+'</h3><small>Paid in app · '+esc(o.tender||'Demo')+' · Collected · '+esc(o.flight)+' → '+esc(o.dest)+'</small></div><b>$'+o.paid+(o.earned?'<br><small>+'+o.earned+' pts'+(o.used?' −25':'')+'</small>':'')+'</b></article>').join('')||'<p style="margin-top:18px">No past orders yet. Your pickup pass will appear here after checkout.</p><br><a href="#home">Browse gate dining →</a>'
+}
+// Approximate concourse centerlines in the same local coordinate system as lax.js.
+// These paths are for visual simulation, never autonomous navigation.
+const aisles={
+ 1:[[1730,155],[1733,220],[1740,315],[1750,350]],
+ 2:[[1467,225],[1468,300],[1476,375]],
+ 3:[[1162,250],[1168,316],[1180,384]],
+ 4:[[1228,738],[1207,798],[1218,870],[1224,958],[1230,1023]],
+ 6:[[1648,716],[1651,798],[1664,878],[1674,977]],
+ 7:[[1850,710],[1875,800],[1882,860],[1890,945]],
+ 8:[[2060,658],[2078,756],[2096,890]],
+ B:[[865,283],[855,420],[874,568],[890,736],[914,920],[920,1075]],
+ W:[[380,350],[450,520],[473,680],[504,845],[529,969],[550,1130]]
+}
+function routeFor(o,i){
+ const real=o.airport==='LAX',t=o.term
+ const start=real?lax.shops[t][i].slice(1):[o.routeStart??(80+i*160),60]
+ const end=real?lax.gates[t][o.gate]:[o.routeEnd??(60+50*(+o.gate.slice(-1)-2)),178]
+ const spine=real?aisles[t]:[[30,115],[450,115]]
+ function join([x,y]){
+ if(!real)return [x,115]
+ let b=spine.findIndex(p=>p[1]>=y)
+ if(b<0)return spine.at(-1)
+ if(!b)return spine[0]
+ const [x0,y0]=spine[b-1],[x1,y1]=spine[b]
+ return [x0+(x1-x0)*(y-y0)/(y1-y0),y]
+ }
+ const a=join(start),b=join(end),mid=spine.filter(p=>p[1]>Math.min(a[1],b[1])&&p[1]<Math.max(a[1],b[1]))
+ if(a[1]>b[1])mid.reverse()
+ const path=[start,a,...mid,b,end],lens=[0]
+ for(let j=1;j<path.length;j++)lens.push(lens[j-1]+Math.hypot(path[j][0]-path[j-1][0],path[j][1]-path[j-1][1]))
+ const length=lens.at(-1)
+ function at(f){
+ if(f<=0)return start
+ if(f>=1)return end
+ const d=length*f,j=lens.findIndex(n=>n>=d),u=(d-lens[j-1])/(lens[j]-lens[j-1])
+ return path[j].map((v,k)=>path[j-1][k]+u*(v-path[j-1][k]))
+ }
+ return {path,at,length}
+}
+function elapsed(o,now){return Math.max(0,(o.offset||0)+(now-(o.anchor||o.at))*(o.speed||1))}
+let updateRobot=null
+function mountRobot(o){
+ const real=o.airport==='LAX',t=o.term
+ const i=real?lax.shops[t].findIndex(v=>v[0]===o.shop):(o.venue??shops.indexOf(o.shop))
+ const route=routeFor(o,Math.max(0,i)),path=route.path
+ const axis=([x,y])=>real?[-y,x]:[x,y]
+ const pts=path.map(axis),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1])
+ const cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2
+ const scale=Math.min(330/Math.max(36,Math.max(...xs)-Math.min(...xs)),132/Math.max(22,Math.max(...ys)-Math.min(...ys)))
+ function xy(p){let [x,y]=axis(p);return [210+(x-cx)*scale,110+(y-cy)*scale]}
+ let map=real?lax.shapes.filter(([k])=>k===t).map(([,c])=>'<polygon fill="white" stroke="#bbcbd8" stroke-width="1.6" points="'+c.map(xy).join(' ')+'"/>').join(''):'<rect x="10" y="45" width="400" height="130" rx="12" fill="white"/>'
+ const coords=path.map(xy),start=coords[0],end=coords.at(-1)
+ const gates=real?lax.gates[t]:remote(o.airport)?{[o.gate]:[o.routeEnd??235,178]}:Object.fromEntries(Array.from({length:8},(_,j)=>[t+(j+2),[60+j*50,178]]))
+ let labels=[start,end]
+ for(const [id,p] of Object.entries(gates)){
+   const [x,y]=xy(p);if(x<20||x>400||y<15||y>205||labels.some(([u,v])=>Math.hypot(x-u,y-v)<47))continue
+   map+='<text x="'+x+'" y="'+y+'" fill="#5a7185" font-size="13" text-anchor="middle">'+id+'</text>';labels.push([x,y])
+ }
+ const box=document.createElement('section');box.id='robotBox';box.className='card'
+ box.innerHTML='<div class=row><h3>Robot GB-0'+(i+2)+'</h3><span class=pill>Simulation · '+o.airport+' / '+t+'</span></div><div class=row style="margin:10px 0"><b id=movement></b><strong id=remaining></strong></div><svg viewBox="0 0 420 220" style="background:#eaf0f6;border-radius:14px" aria-label="Simulated delivery route">'+map+
+ '<polyline points="'+coords.join(' ')+'" fill="none" stroke="#6289a0" stroke-width="5" stroke-dasharray="6 5"/><polyline id=travelled fill="none" stroke="#00856d" stroke-width="6" stroke-linejoin="round"/>'+
+ [start,end].map(([x,y],k)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+(k?'#a7ef67':'#17355b')+'" stroke="#17355b" stroke-width="2"/><text x="'+x+'" y="'+(y+(k?31:-21))+'" text-anchor="middle" font-weight="700" font-size="14" fill="#142642">'+(k?'Gate '+o.gate:'Kitchen')+'</text>').join('')+
+ '<g id=bot><circle r="21" fill="#0a916b" opacity=".18"/><rect x="-16" y="-14" width="32" height="27" rx="9" fill="#142642" stroke="white" stroke-width="2"/><path d="M-8 -5v6M8 -5v6" stroke="#b4f467" stroke-width="4" stroke-linecap="round"/><path d="M-5 6Q0 10 5 6" stroke="white" fill="none"/></g></svg>'+
+ '<p id=locationLine style="margin:10px 0;font-size:14px"></p><div class=row><small>Playback speed</small><div id=speeds></div></div><div class=row style="margin-top:10px"><small>Preset route · Simulated ETA</small><button class=ghost id=dispatch>Skip to dispatch</button></div>'
+ $('live').insertBefore(box,$('live').querySelector('.boarding'))
+ for(const speed of [1,10,30,60]){
+ const b=document.createElement('button');b.textContent=speed+'×';b.style='padding:7px 10px;margin-left:4px'
+ b.onclick=()=>{let now=Date.now();o.offset=elapsed(o,now);o.anchor=now;o.speed=speed;if(!o.preview)save();tick()}
+ $('speeds').append(b)
+ }
+ const duration=o.eta*60000
+ const transitTime=Math.min(duration*.65,Math.max(2,Math.ceil(route.length/65)+1)*60000)
+ if(o.preview)o.offset=duration-transitTime+1000
+ $('dispatch').onclick=()=>{
+   const now=Date.now()
+   if(elapsed(o,now)<duration-transitTime){
+     o.anchor=now;o.offset=duration-transitTime;save();tick()
+   }
+ }
+ updateRobot=()=>{
+ const now=Date.now(),total=o.eta*60000,used=elapsed(o,now),left=Math.max(0,total-used),speed=o.speed||1
+ const travel=transitTime;$('dispatch').hidden=left<=travel
+ const f=Math.min(1,Math.max(0,1-left/travel)),p=route.at(f),[x,y]=xy(p)
+ const near=Object.entries(gates).sort(([,a],[,b])=>Math.hypot(a[0]-p[0],a[1]-p[1])-Math.hypot(b[0]-p[0],b[1]-p[1]))[0][0]
+ $('bot').setAttribute('transform','translate('+x+' '+y+')')
+ $('travelled').setAttribute('points',Array.from({length:81},(_,j)=>xy(route.at(j*f/80))).join(' '))
+ const phase=!left?'Ready for pickup':left>travel?'Preparing at restaurant':f<.85?'On the way':'Approaching gate'
+ $('movement').textContent=phase
+ const sec=Math.ceil(left/1000)
+ $('remaining').textContent=left?Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+' left':'Arrived'
+ $('locationLine').textContent=!left&&o.preview?'Preview complete · Gate '+o.gate:!left?'Collect at Gate '+o.gate+' with your QR pass.':left>travel?'Waiting at '+o.shop+' · Pickup at Gate '+o.gate:remote(o.airport)?'In transit to Gate '+o.gate:'Near Gate '+near+' · Heading to Gate '+o.gate
+ $('stage').textContent=phase
+ $('bar').value=Math.min(100,100*used/total)
+ $('collect').disabled=left>0
+ $('collect').textContent=left?'Available on arrival':'Simulate kiosk pickup'
+ for(const b of $('speeds').children){b.className=b.textContent===speed+'×'?'':'ghost';b.disabled=!left}
+ $('etaClock').textContent=new Date((o.anchor||o.at)+(total-(o.offset||0))/speed).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+ }
+}
+
+function renderPass(){
+ updateRobot=null
+ const preview=location.hash==='#robot'
+ let o=preview?{preview:true,airport:'LAX',term:'4',gate:'49B',shop:'Starbucks',name:'Cold brew',flight:'GB 214',dest:'JFK',code:'SAMPLE',person:'Guest',earned:0,paid:8,eta:10,at:Date.now(),speed:10}:data.live
+ $('archive').hidden=!!o;$('live').replaceChildren();historyList()
+ if(!o)return
+ let eta=new Date(o.at+o.eta*60000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
+ $('live').innerHTML='<div class=row><h2>Pickup pass</h2><button id=wallet>＋ Save pass</button></div><div class=boarding><div class=dark><div class=row><b>✈ GateBite</b><small>'+esc(o.flight)+' · '+esc(o.person)+'</small></div><div class="row route">'+o.airport+' <small>──── ✈ ────</small> '+esc(o.dest)+'</div><div class=row><div><small>Terminal</small><h2>'+o.term+'</h2></div><div><small>Pickup gate</small><h2>'+o.gate+'</h2></div><div><small>Est. pickup</small><h2 id=etaClock>'+eta+'</h2></div></div></div><div class=card><div class=row><div><h3>'+o.name+'</h3><small>'+o.shop+' · $'+o.paid+' paid (simulated)</small></div><b id=stage></b></div><progress id=bar max=100></progress><div class=stub><canvas id=qr></canvas><h3>'+o.code+'</h3><p>Scan at Gate '+o.gate+' to collect. No payment due.</p><small>Simulated tracking'+(user?' · +'+o.earned+' points on collection':'')+'</small><br><br><button id=collect>Simulate kiosk pickup</button></div></div></div>'
+ let qr=qrcode(0,'M');qr.addData('GATEBITE:'+o.code);qr.make()
+ const n=qr.getModuleCount(),c=$('qr'),g=c.getContext('2d')
+ c.width=c.height=(n+8)*12;g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000'
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))g.fillRect((j+4)*12,(i+4)*12,12,12)
+ $('collect').onclick=()=>{
+ show('<h2>Collect at Gate '+o.gate+'?</h2><p>This simulates a kiosk scan and closes the order.'+(user?' You earn '+o.earned+' GateBite points.':'')+'</p><button id=confirm>Confirm pickup</button>')
+ $('confirm').onclick=()=>{if(data.live?.code!==o.code)return;if(user)data.points+=o.earned;else o.earned=0;data.orders.unshift(o);delete data.live;save();modal.close();renderPass()}
+ }
+ mountRobot(o)
+ if(!preview){
+ const paid=document.createElement('div');paid.className='receipt';paid.textContent='✓ Paid in app · $'+o.paid+(o.tender?' · '+o.tender:'')+' · Simulation'
+ $('live').insertBefore(paid,$('robotBox'))
+ }
+ if(preview){
+   $('live').querySelector('h2').textContent='Delivery preview'
+   $('wallet').textContent='Replay'
+   $('wallet').onclick=renderPass
+   $('live').querySelector('.stub').hidden=true
+ }else $('wallet').onclick=()=>wallet(o,c)
+ tick()
+}
+function tick(){if(updateRobot&&!$('orders').hidden)updateRobot()}
+setInterval(tick,250)
+async function wallet(o,c){
+ show('<h2>Save pickup pass</h2><p>Apple Wallet requires a signed pass. A signed pass is unavailable on this server. Save the QR ticket as an image to use offline on your phone.</p><button id=download>Save ticket image</button>')
+ $('download').onclick=()=>{
+ const cv=document.createElement('canvas');cv.width=800;cv.height=1100;let g=cv.getContext('2d')
+ g.fillStyle='white';g.fillRect(0,0,800,1100);g.fillStyle='#142642';g.fillRect(0,0,800,300);g.textAlign='center';g.fillStyle='white';g.font='bold 48px Arial';g.fillText('GateBite  /  '+o.airport+'  ·  Gate '+o.gate,400,105);g.font='34px Arial';g.fillText(o.flight+' → '+o.dest,400,180,740);g.fillText(o.name,400,250);g.imageSmoothingEnabled=false;g.drawImage(c,100,320,600,600);g.fillStyle='#142642';g.fillText(o.code,400,960);g.fillText('Simulated pickup · '+o.shop,400,1030)
+ const a=document.createElement('a');a.download='GateBite-'+o.code+'.png';a.href=cv.toDataURL();a.click()
+ }
+}
+function page(){
+ const tab=location.hash==="#robot"?"orders":['profile','orders'].includes(location.hash.slice(1))?location.hash.slice(1):'home'
+ for(let k of ['home','orders','profile']){$(k).hidden=tab!==k;$(k+'Link').className=tab===k?'active':''}
+ account();renderPass();scrollTo(0,0)
+}
+$('preferences').onsubmit=e=>{e.preventDefault();for(let k of ['first','base','pref','payment'])data[k]=$(k).value.trim();save();$('saved').textContent='Saved on this device'}
+$('preferences').oninput=()=>$('saved').textContent=''
+$('reset').onclick=()=>{if(confirm('Erase your local profile, active pass, history and rewards?')){exitAccount(true)}}
+function start(){
+ $('trip').hidden=false;$('boardingStrip').hidden=true;
+ for(let k of ['first','base','pref','payment'])$(k).value=k==='payment'?(data.payment==='Credit card'?'Credit card':'Apple Pay'):(data[k]||'')
+ const pid=new URLSearchParams(location.search).get('airport');$('airport').value=airports[pid]?pid:data.base;terminals();if($('airport').value==='LAX'&&new URLSearchParams(location.search).get('terminal')==='3'){$('term').value='3';gates()}$('dest').value=$('airport').value==='JFK'?'LAX':'JFK';$('q').value=data.pref||'';configure()
+}
+$('newTrip').onclick=()=>{start();location.hash='home'}
+window.onhashchange=page
+</script><script src="chat.js"></script><script src="menus.js"></script><script src="directory.js"></script><script src="studio.js"></script><script>boot();
+(()=>{
+const bytes=i=>Uint8Array.from(atob(passAssets[i]),c=>c.charCodeAt(0))
+const note=$('scanNote'),file=$('passFile'),panel=$('reviewPass'),img=$('passImage')
+function clearScan(){
+ if(img.src)URL.revokeObjectURL(img.src)
+ img.removeAttribute('src');panel.hidden=true;file.value='';$('applyPass').onclick=null
+}
+$('discardPass').onclick=()=>{clearScan();note.textContent='Scan dismissed. Your itinerary is unchanged.'}
+$('scanPass').onclick=()=>file.click()
+file.onchange=()=>{if(file.files.length)read(file.files[0])}
+$('samplePass').onclick=()=>read(new Blob([bytes(3)],{type:'image/png'}))
+async function read(blob){
+ clearScan()
+ if(blob.size>12000000){note.textContent='Choose a screenshot under 12 MB.';return}
+ $('scanPass').disabled=$('samplePass').disabled=true
+ note.textContent='Reading your pass on this device…'
+ let worker,timer,urls=[]
+ try{
+ img.src=URL.createObjectURL(blob)
+ await img.decode()
+ if(img.naturalWidth*img.naturalHeight>20000000)throw Error()
+ const script=i=>{let u=URL.createObjectURL(new Blob([bytes(i)],{type:'text/javascript'}));urls.push(u);return u}
+ const result=await Promise.race([new Promise((resolve,reject)=>{
+ timer=setTimeout(reject,30000)
+ Tesseract.createWorker([{code:'eng',data:bytes(2)}],1,{workerPath:script(0),workerBlobURL:false,corePath:script(1)+'#core.js',cacheMethod:'none',errorHandler:reject}).then(async w=>{
+ worker=w
+ await w.setParameters({tessedit_pageseg_mode:'11'})
+ const first=await w.recognize(blob)
+ if(/\b(LAX|SEA|SFO|JFK)\b/i.test(first.data.text))return first
+ await w.setParameters({tessedit_pageseg_mode:'6'})
+ const second=await w.recognize(blob)
+ first.data.text+='\n'+second.data.text
+ return first
+ }).then(resolve,reject)
+ })])
+ review(result.data.text)
+ }catch(e){console.error('Scan error',String(e).slice(0,250));clearScan();note.textContent='Couldn’t read that image. Try a clear, upright PNG or JPEG, or enter details below.'}
+ finally{clearTimeout(timer);worker?.terminate();urls.forEach(u=>URL.revokeObjectURL(u));$('scanPass').disabled=$('samplePass').disabled=false}
+}
+function review(raw){
+ const s=raw.toUpperCase().replace(/[.:#-](?!\d\d\b)/g,' ')
+ const get=re=>s.match(re)?.[1]||''
+ const airport=get(/\b(?:FROM|ORIGIN|DEPARTURE)\s+([A-Z]{3})\b/)||get(/\b(LAX|SEA|SFO|JFK)\b/)
+ const dest=get(/\b(?:TO|DESTINATION|ARRIVAL)\s+([A-Z]{3})\b/)||get(/\b[A-Z]{3}\s*(?:→|TO|>)?\s+([A-Z]{3})\b/)
+ const flight=get(/\b(?:FLIGHT\s*(?:NO\s*)?)?([A-Z][A-Z0-9]\s*\d{1,4}[A-Z]?)\b/).replace(/\s+/g,' ')
+ let term=get(/\b(?:TERMINAL|CONCOURSE|TERM|T)\s*([1-8ABWGCDNS])\b/)
+ const gate=get(/\bGATE\s*([A-Z]?\d{1,3}[A-Z]?)\b/)
+ if(airport==="SEA"&&!term&&/^[ABCDNS]/.test(gate))term=gate[0]
+ const time=get(/\bBOARDING(?: TIME)?\s*(\d{1,2}:\d{2}(?: *[AP]M)?)/)
+ const values={airport,dest,flight,term,gate}
+ panel.hidden=false
+ const found=Object.values(values).filter(Boolean).length
+ note.textContent=found?'Check the details before filling your itinerary.':'No flight details recognized. Try a clearer screenshot.'
+ $('readout').textContent=[airport||'Origin unknown','→',dest||'Destination unknown',' · Flight',flight||'—',' · Terminal',term||'—',' · Gate',gate||'—',time?' · Boarding '+time:''].join(' ')
+ $('applyPass').hidden=!found
+ $('applyPass').onclick=()=>{
+ const set=(id,v)=>{$(id).value=v||''}
+ set('airport',airports[airport]?airport:'')
+ if($('airport').value)terminals()
+ else{$('term').replaceChildren();$('gate').replaceChildren()}
+ set('term',term==='5'&&airport==='LAX'?'':term)
+ if($('term').value)gates();else $('gate').replaceChildren()
+ set('gate',airport==='JFK'&&['5','6'].includes(term)&&/^\d{1,2}$/.test(gate)?term+gate.padStart(2,'0'):gate);set('flight',flight);set('dest',dest);set('mins','')
+ $('trip').oninput();clearScan()
+ note.textContent=(time?'Boarding '+time+'. ':'')+'Confirm your gate, fill any blanks and enter minutes until boarding.'
+ for(const k of ['airport','term','gate'])$(k).required=true
+ $('trip').querySelector(':invalid')?.focus()
+ }
+}
+})()
+</script>
+<style>
+#live{max-width:490px;margin:auto}.boarding{margin:18px auto;box-shadow:0 14px 40px #12294812;border-radius:22px}.boarding .dark{border-radius:22px 22px 0 0;padding:22px}.route{font-weight:850;font-size:32px;margin:15px 0;overflow-wrap:anywhere}.boarding .card{border-radius:0 0 22px 22px}#stage{color:#06745c;font-size:14px}progress{width:100%;accent-color:#12956d;height:9px;margin:16px 0}.stub{text-align:center;border-top:2px dashed #d6dfe9}.stub canvas{width:210px;max-width:100%;display:block;margin:auto}#wallet{font-size:13px;background:#101216}#profile h1{margin-top:8px}#profile .dark{border-radius:22px}#profile .dark h2{margin-top:32px}#profile input{font-size:16px}@media(max-width:480px){nav a{font-size:12px;padding:7px}nav{padding:10px;gap:4px}.brand{font-size:18px;gap:4px}.route{font-size:26px}.route small{font-size:10px}.boarding .dark{padding:16px}.boarding h2{font-size:18px}}
+</style><style>:root{color-scheme:dark;--ink:#f3f5fb;--muted:#a8b3c5;--bg:#090e16;--panel:#121a27;--stroke:#293445;--sun:#ffcf64;--orange:#ff984c}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+header{background:#0b1019;border-bottom:1px solid var(--stroke)}
+main,nav{max-width:1090px}nav{height:72px}nav a{font-size:14px;font-weight:500;color:var(--muted)}
+nav .active{background:#2b271e;color:var(--sun)}.brand{font-size:23px;letter-spacing:-1px;font-weight:650}
+.brand i{background:var(--sun);border-radius:50%;width:32px;height:32px;color:#10141e}
+main{padding-top:24px}form,.card,dialog,#trip,.dark{background:var(--panel);border:1px solid var(--stroke);border-radius:18px;color:var(--ink)}
+#trip,#profile .dark,.boarding .dark{background:radial-gradient(ellipse at top right,#1c3048,transparent 68%),linear-gradient(130deg,#141e2d,#101722);border-color:#2b3b50}
+h1,h2,h3,#chat h2{font-weight:550;letter-spacing:-.035em}h1{font-size:36px}h2{font-size:22px}h3{font-size:17px}
+.eyebrow,#saved,#legend a,#info a,.whyBox strong,#stage,.mealcard,#remaining,.loc.yes:before{color:var(--sun)}
+small,.dark small,#trip small,.muted,#countLabel,#info,label{color:var(--muted);font-weight:400}
+#geoMsg,#scanNote{font-size:12px}#geoMsg{margin-top:0}.scanPanel{margin:18px 0;border-block:1px solid #ffffff18;padding:14px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.scanPanel #scanNote{margin:0!important}#reviewPass{width:100%}
+input,select,#ask{background:#0d1521;border:1px solid #334155;color:var(--ink);border-radius:10px;min-height:46px;padding:11px 12px}
+select{overflow:hidden;text-overflow:ellipsis}input::placeholder{color:#8996a9}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+button,.ghost,.loc,#samplePass{font-weight:550;background:#233044;color:#e2e9f5;border:none!important;border-radius:30px;padding:11px 17px}
+button:hover{filter:brightness(1.15)}.green,#send,#place,#confirm,#preferences button,.search button,#collect{background:var(--sun);color:#161915}
+#scanPass{background:#ffce6320;color:var(--sun)}#samplePass{background:transparent;color:#ffac70;padding-inline:9px}
+#summary{font-variant-numeric:tabular-nums}.pill,.num,#suggestions button{background:#ffad4f17;color:#ffb36e}.num{border-radius:50%;font-weight:600}
+#chat{border-top:1px solid var(--stroke);margin-top:18px}#chat h2:before{content:"";display:inline-block;width:9px;height:9px;background:var(--orange);border-radius:50%;margin:0 10px 3px 0}
+.bubble{background:#202c3d;color:#edf2f9}.mine{background:#ffb05b;color:#251608}.whyBox{border-color:#f19752}
+#composer{background:#0b121d;border-color:#354259;border-radius:26px}#ask{background:transparent;min-height:38px;border:0}
+#suggestions button{padding:9px 13px}.mealcard button,#thread button,article button{background:#ffce6320;color:var(--sun);margin-top:6px}
+#shops button,#shops button:hover{background:none;color:var(--ink);border-top:1px solid var(--stroke)!important;border-radius:0;font-weight:500;line-height:1.3}
+#shops button:hover,#shops button.chosen{background:#233044}#shops b{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+#shops button div{flex:1;overflow-wrap:anywhere}#shops{scrollbar-color:#41516a transparent}
+#findShop{margin-top:12px}#map{background:#0d1521}#map svg[aria-label*="airport"],#map svg[aria-label*="Concourse"],#map svg[aria-label="Delivery routes"],#robotBox svg{background:#e7edf6;filter:invert(1) hue-rotate(180deg);border-radius:12px}
+.mapcap{background:#222f41;color:#c7d2e3}.areaTabs{display:flex;flex-wrap:wrap;gap:6px;padding:16px}.areaTabs button{font-size:13px;padding:8px 13px}
+.areaNote{padding:0 16px 16px;font-size:14px;color:var(--muted)}
+article{border:1px solid var(--stroke);border-radius:13px}article.pick{background:#2a251d;border-color:#826636}
+#info{font-size:14px}.due{border-top:1px solid var(--stroke);margin:14px 0;padding-top:14px;font-size:19px}
+dialog{max-height:90dvh;overflow:auto}dialog::backdrop{background:#030812c9;backdrop-filter:blur(5px)}#ticket button{margin-top:8px}#place{width:100%;font-size:17px}.hint{display:block;margin-top:12px}
+.receipt{background:#ffcb6118;color:var(--sun);margin:15px 0;padding:12px 14px;border-radius:10px;font-size:14px}
+#profile progress,progress{accent-color:var(--sun)}.stub{border-color:var(--stroke)}#qr{border-radius:12px;max-width:100%}#wallet{background:#233044!important}
+#profile a,#archive a{color:var(--sun)}#robotBox{margin-top:14px}#robotBox svg{margin-block:12px}#robotBox .row{flex-wrap:wrap}
+@media(max-width:820px){main{padding:16px 12px 40px}nav{height:62px;padding:0 12px;gap:4px}nav a{font-size:13px;padding:8px 9px}.brand{font-size:19px;gap:6px}.brand i{width:27px;height:27px}h1{font-size:29px}h2{font-size:20px}#trip,.card,form{padding:16px}.grid{gap:12px}.scanPanel{gap:7px;padding:11px 0}.loc{font-size:12px;padding:9px 12px}.loc:before{font-size:15px}#trip>.row:last-child button{width:100%}#suggestions{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#suggestions button{flex-shrink:0}.bubble{max-width:100%}.split{margin-block:14px;gap:14px}#shops button{font-size:14px}#shops button small{font-size:12px}#speeds{display:flex}#speeds button{font-size:12px}article button{padding:10px 12px}#trip label{font-size:12px}#trip select{padding-inline:8px}}
+@media(max-width:390px){nav a{font-size:12px;padding:7px 5px}.brand{font-size:17px}.brand i{width:23px;height:23px}#summary{font-size:12px}.card,#trip{padding:13px}#scanPass,#samplePass{font-size:13px}}
+#shortcuts{display:flex;gap:8px;margin-top:18px}#shortcuts button{background:none;border:1px solid var(--stroke)!important;padding:7px 18px;font-size:14px;color:#cfdbef}#shortcuts button:hover{background:#303b4f}
+#boardingStrip{padding:15px 0;border-bottom:1px solid var(--stroke)}#boardingStrip h2{margin-top:5px}
+#boardingStrip .eyebrow{color:var(--sun)}#moreItems{grid-column:1/-1}#chat,#meal,#mapCard{scroll-margin-top:14px}
+#foods article div{min-width:0;overflow-wrap:anywhere}
+#live .boarding .card{border-top:0}#live .stub{border-top-color:#364256}#profile #greeting{overflow-wrap:anywhere}
+@media(max-width:550px){#gateSummary{font-size:17px}#changeTrip{font-size:13px;padding:9px 11px}#shortcuts button{flex:1}#mapTitle{font-size:18px}#ticket button{min-height:44px}}
+</style><link rel="stylesheet" href="studio.css"></html>
