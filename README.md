@@ -27,3 +27,7 @@ The JFK T8 arrivals counter has separate Dunkin and Jimmy John's listings. Menu 
 ## Credits
 
 SEA floor plans from Port of Seattle, https://flysea.org/page/printable-airport-directories with individual PDF links in docs/maps/sources.json. JFK uses https://maps.jfkairport.com/ and requires internet. LAX map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. The adapted database in docs/lax.js is offered under ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/. Additional directory references include FlyLAX, https://exploresea.org/dining/ and https://terminalcompass.com/jfk/food/. Locations and delivery routes are approximate. Do not use for navigation. Photos illustrate types of food. Unsplash image sources use https://images.unsplash.com/photo- followed by each photo filename without .jpg. OCR credits appear in docs/OCR-LICENSES.md.
+
+## Class invitations
+
+The regular public link uses filters. A Mac host runs Class.command with Qwen 2.5 1.5B installed in Ollama. This opens a temporary Cloudflare Quick Tunnel to a dedicated ranking service. The launcher verifies an actual remote prediction before opening the class link. Expand Show QR to join. Treat the QR as a bearer invitation. Anyone with it can use the rate-limited ranking endpoint until the session closes. Keep personal details out of requests. End sharing with Control-C in Terminal. The tunnel expires after three hours at most. Session links change on restart. No API keys are required. GitHub Pages publishes only docs.

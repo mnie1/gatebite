@@ -1,9 +1,23 @@
 const localServer=location.hostname==='127.0.0.1'&&location.port==='8776'
+const invitation=location.hash.match(/^#class=([a-z0-9-]{1,63})\.([A-Za-z0-9_-]{32})$/)
+if(invitation){
+ sessionStorage.setItem('gatebiteClass',invitation[1]+'.'+invitation[2])
+ history.replaceState(null,'',location.pathname+'?airport=JFK#home')
+}
+const room=(sessionStorage.getItem('gatebiteClass')||'').match(/^([a-z0-9-]{1,63})\.([A-Za-z0-9_-]{32})$/)
+const hasRank=localServer||!!room
 async function api(path,body){
- if(!localServer)throw Error()
- const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!hasRank||path!=='/rank')throw Error()
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),localServer?52000:22000)
+ try{
+ const headers={'Content-Type':'application/json'}
+ if(!localServer)headers['X-Class']=room[2]
+ const r=await fetch(localServer?path:'https://'+room[1]+'.trycloudflare.com/rank',{method:'POST',headers,body:JSON.stringify(body),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
  if(!r.ok)throw Error()
- return r.json()
+ const result=await r.json()
+ if(result.model!=='qwen2.5:1.5b'||!Number.isInteger(result.index)||result.index < -1||result.index>=body.items.length)throw Error()
+ return result
+ }finally{clearTimeout(timer)}
 }
 airportData.LAX=Object.entries(lax.shops).flatMap(([t,list])=>list.map(([name],i)=>[t,name,tx(t)+' · Map '+(i+1),'after',lax.urls[t]]))
 snapshots.Floret={url:'https://florarestaurantgroup.com/wp-content/uploads/2026/11/Menu-11.25.26.pdf',items:floret}
@@ -32,7 +46,7 @@ function jumpLinks(){
  if(box.children.length)box.prepend('Published menus · Set trip area ')
 }
 $('examples').onchange=()=>loadArea(area)
-if(!localServer)$('chatHeading').insertAdjacentHTML('afterend','<small>Web demo · Menu filters only</small>')
+if(!hasRank)$('chatHeading').insertAdjacentHTML('afterend','<small>Web demo · Menu filters only</small>')
 $('shops').parentElement.id='browse'
 $('map').after(Object.assign(document.createElement('div'),{id:'floor'}))
 $('shortcuts').insertAdjacentHTML('afterend','<div id="zones"></div>')
@@ -62,3 +76,14 @@ new MutationObserver(()=>{
  b.style.setProperty('--photo','url("photos/'+gallery[idx]+'")')
  }
 }).observe($('shops'),{childList:true})
+
+if(room&&!localServer){
+ $('chatHeading').insertAdjacentHTML('afterend','<small>Class demo · Requests and menu options go to the host Mac via Cloudflare. Avoid personal details.</small>')
+ const panel=document.createElement('details')
+ panel.innerHTML='<summary style="cursor:pointer;color:var(--sun)">Class demo · Show QR to join</summary><div style="background:white;padding:12px;width:fit-content;margin:14px auto"></div><button type="button">Leave class demo</button>'
+ const qrCode=qrcode(0,'M')
+ qrCode.addData(location.origin+location.pathname+'#class='+room[0]);qrCode.make()
+ panel.querySelector('div').innerHTML=qrCode.createSvgTag(5,20)
+ panel.querySelector('button').onclick=()=>{sessionStorage.removeItem('gatebiteClass');location.reload()}
+ $('home').prepend(panel)
+}

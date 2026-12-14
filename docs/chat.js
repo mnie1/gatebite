@@ -197,7 +197,7 @@ async function remoteSearch(){
  $('info').append(' · ',b)
  }}
  let pick=null
- if(localServer&&q&&rows.length){
+ if(hasRank&&q&&rows.length){
  const seq=rev,options=rows.filter(r=>r.eligible&&r.eta+8<=trip.minutes&&r.total<=cap).slice(0,36)
  if(options.length){
  $('info').append(' Checking matches…')
@@ -254,7 +254,7 @@ async function remoteChat(text,version){
  if(/fastest|cheapest/.test(q))rows=rows.filter(r=>q.includes('fastest')?r.eta===rows[0].eta:r.total===rows[0].total)
  const unique=[...new Map(rows.slice().reverse().map(r=>[r.name,r])).values()].reverse()
  rows=[...new Set([...rows.slice(0,4),...unique])].slice(0,36)
- if(!localServer){
+ if(!hasRank){
  if(!matches.length&&!follow&&!/fastest|cheapest|meal|food|drink|recommend|hungry/.test(q)){bubble('No listed match. Try another food or select a different area.');return}
  label='Menu filters · Web demo'
  }else try{
@@ -263,7 +263,7 @@ async function remoteChat(text,version){
  index=result.index
  if(!rows[index]){bubble('I couldn’t find that on the listed menus. Try a different dish or area.');return}
  label='Ollama · '+result.model
- }catch{if(version!==epoch)return;if(!matches.length&&!follow){bubble('Ollama is unavailable. Try searching by dish name.');return}label='Menu filters · Ollama offline'}
+ }catch{if(version!==epoch)return;if(!matches.length&&!follow){bubble('Ollama is unavailable. Try searching by dish name.');return}label='Menu filters · AI unavailable or busy'}
  const r=rows[index],v=venues[r.venue]
  memory.last=r.id
  const b=bubble(r.name+' · '+v.name+' · '+v.loc)
