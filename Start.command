@@ -2,7 +2,10 @@
 export OLLAMA_HOST=127.0.0.1:11436
 cd "$(dirname "$0")"
 if ! curl -fsS http://127.0.0.1:11436/api/tags >/dev/null 2>&1; then
- if [[ -x ../work/bin/ollama ]]; then
+ if [[ -x ../../bin/ollama ]]; then
+   (cd ../../bin && LLAMA_ARG_DEVICE=none HOME="$PWD" ./ollama serve) &
+   sleep 3
+ elif [[ -x ../work/bin/ollama ]]; then
    (cd ../work/bin && LLAMA_ARG_DEVICE=none HOME="$PWD" ./ollama serve) &
    sleep 3
  elif command -v ollama >/dev/null; then

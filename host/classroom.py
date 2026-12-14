@@ -45,16 +45,26 @@ class Gateway(BaseHTTPRequestHandler):
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',8789),Gateway)
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    proc=subprocess.Popen([sys.argv[1],'tunnel','--no-autoupdate','--protocol','http2','--url','http://127.0.0.1:8789'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-    try:
+    proc=None
+    limited=threading.Event()
+    def connect(protocol):
+        cmd=[sys.argv[1],'tunnel','--no-autoupdate']
+        if protocol:cmd+=['--protocol',protocol]
+        cmd+=['--url','http://127.0.0.1:8789']
+        proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,errors='replace')
+        hosts=[]
         def read():
             for line in proc.stdout:
+                if 'status 429' in line:limited.set()
                 m=re.search(r'https://([a-z0-9-]+)\.trycloudflare\.com',line)
                 if m and m[1]!='api' and not hosts:hosts.append(m[1]);print('Cloudflare address assigned.')
                 if 'Registered tunnel connection' in line:print('Cloudflare connected.')
-                if 'ERR ' in line or 'failed to request' in line:print(line[:190])
-        hosts=[]
-        threading.Thread(target=read,daemon=True).start()
+                if ' INF ' not in line and line.strip():
+                    print(re.sub(r'[a-z0-9-]+\.trycloudflare\.com','[host]',line.strip())[:240])
+        reader=threading.Thread(target=read,daemon=True)
+        reader.start()
+        return proc,hosts,reader
+    try:
         def probe(base):
             body=json.dumps(dict(q='Iced latte',items=['Cold brew','Iced latte']))
             cmd=['/usr/bin/curl','-sS','--max-time','50','--config','-','-H','Origin: '+origin,'-H','Content-Type: application/json','--data-binary',body,'-w','\n%{http_code}',base+'/rank']
@@ -70,22 +80,30 @@ def main():
             except ValueError:return False
         if not probe('http://127.0.0.1:8789'):raise SystemExit('Local model test failed.')
         print('Local Ollama OK. Checking public route...')
-        for attempt in range(30):
-            if proc.poll() is not None:break
-            time.sleep(3)
-            if not hosts:
-                if attempt==5:print('Still waiting for tunnel address.')
-                continue
-            if probe('https://'+hosts[0]+'.trycloudflare.com'):break
+        verified=False
+        for protocol in [None,'http2']:
+            print('Starting tunnel:',protocol or 'automatic')
+            proc,hosts,reader=connect(protocol)
+            for attempt in range(15):
+                if proc.poll() is not None:break
+                time.sleep(3)
+                if hosts and probe('https://'+hosts[0]+'.trycloudflare.com'):
+                    verified=True
+                    break
+            if verified and proc.poll() is None:break
+            if proc.poll() is None:proc.terminate()
+            proc.wait();reader.join(2)
+            print('Tunnel exit code:',proc.returncode)
+            if limited.is_set():raise SystemExit('Cloudflare rate limit (429). No further retries. Use Start.command for local AI.')
+            if protocol is None:time.sleep(8)
         else:raise SystemExit('Public test failed. Use Start.command for the local demo.')
-        if proc.poll() is not None:raise SystemExit('Tunnel stopped. Use Start.command for the local demo.')
         url=origin+'/gatebite/#class='+hosts[0]+'.'+token
         print('Live for up to 3 hours. Keep this window open. Control-C ends sharing.\n'+url)
         subprocess.run(['open',url])
         try:proc.wait(timeout=10800)
         except subprocess.TimeoutExpired:return
     finally:
-        if proc.poll() is None:proc.terminate()
+        if proc is not None and proc.poll() is None:proc.terminate()
         server.shutdown()
 if __name__=='__main__':
     try:main()
