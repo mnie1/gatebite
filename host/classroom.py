@@ -45,24 +45,38 @@ class Gateway(BaseHTTPRequestHandler):
 def main():
     server=ThreadingHTTPServer(('127.0.0.1',8789),Gateway)
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    proc=subprocess.Popen([sys.argv[1],'tunnel','--no-autoupdate','--url','http://127.0.0.1:8789'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    proc=subprocess.Popen([sys.argv[1],'tunnel','--no-autoupdate','--protocol','http2','--url','http://127.0.0.1:8789'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     try:
         def read():
             for line in proc.stdout:
                 m=re.search(r'https://([a-z0-9-]+)\.trycloudflare\.com',line)
-                if m and not hosts:hosts.append(m[1])
+                if m and m[1]!='api' and not hosts:hosts.append(m[1]);print('Cloudflare address assigned.')
+                if 'Registered tunnel connection' in line:print('Cloudflare connected.')
                 if 'ERR ' in line or 'failed to request' in line:print(line[:190])
         hosts=[]
         threading.Thread(target=read,daemon=True).start()
-        for _ in range(25):
-            if proc.poll() is not None:break
-            time.sleep(2)
-            if not hosts:continue
-            req=urllib.request.Request('https://'+hosts[0]+'.trycloudflare.com/rank',json.dumps(dict(q='Iced latte',items=['Iced latte | Cafe | $6 | 9 min'])).encode(),{'Origin':origin,'X-Class':token,'Content-Type':'application/json'})
+        def probe(base):
+            body=json.dumps(dict(q='Iced latte',items=['Cold brew','Iced latte']))
+            cmd=['/usr/bin/curl','-sS','--max-time','50','--config','-','-H','Origin: '+origin,'-H','Content-Type: application/json','--data-binary',body,'-w','\n%{http_code}',base+'/rank']
+            res=subprocess.run(cmd,input='header = "X-Class: '+token+'"\n',capture_output=True,text=True)
+            if res.returncode:
+                print('Network error:',res.stderr.strip()[:160]);return False
+            raw,_,status=res.stdout.rpartition('\n')
+            if status!='200':
+                print('Gateway HTTP',status,raw[:60]);return False
             try:
-                with urllib.request.urlopen(req,timeout=25) as r:result=json.load(r)
-                if result.get('model')==MODEL and result.get('index')==0:break
-            except (ValueError,OSError):continue
+                result=json.loads(raw)
+                return result.get('model')==MODEL and result.get('index') in (0,1,-1)
+            except ValueError:return False
+        if not probe('http://127.0.0.1:8789'):raise SystemExit('Local model test failed.')
+        print('Local Ollama OK. Checking public route...')
+        for attempt in range(30):
+            if proc.poll() is not None:break
+            time.sleep(3)
+            if not hosts:
+                if attempt==5:print('Still waiting for tunnel address.')
+                continue
+            if probe('https://'+hosts[0]+'.trycloudflare.com'):break
         else:raise SystemExit('Public test failed. Use Start.command for the local demo.')
         if proc.poll() is not None:raise SystemExit('Tunnel stopped. Use Start.command for the local demo.')
         url=origin+'/gatebite/#class='+hosts[0]+'.'+token

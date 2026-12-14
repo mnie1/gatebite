@@ -19,13 +19,13 @@ fi
 if ! curl -fsS http://127.0.0.1:11436/api/tags >/dev/null 2>&1; then
  for folder in "../work/bin" "../../bin" "$HOME/Documents/Codex/2026-12-12/new-chat/work/bin"; do
   if [[ -x "$folder/ollama" ]]; then
-   (cd "$folder"; HOME="$PWD" LLAMA_ARG_DEVICE=none exec ./ollama serve) >"$cache/model.log" 2>&1 &
+   (cd "$folder"; HOME="$PWD" LLAMA_ARG_DEVICE=none exec ./ollama serve) >"${TMPDIR:-/tmp}/gatebite-model.log" 2>&1 &
    pid=$!
    break
   fi
  done
  if [[ -z "${pid:-}" ]]; then
-   ollama serve >"$cache/model.log" 2>&1 &
+   ollama serve >"${TMPDIR:-/tmp}/gatebite-model.log" 2>&1 &
    pid=$!
  fi
  trap 'kill "$pid" 2>/dev/null || true' EXIT
