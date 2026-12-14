@@ -51,7 +51,7 @@ $('shops').parentElement.id='browse'
 $('map').after(Object.assign(document.createElement('div'),{id:'floor'}))
 $('shortcuts').insertAdjacentHTML('afterend','<div id="zones"></div>')
 $('shortcuts').innerHTML=''
-for(const [key,title] of Object.entries({browse:'Restaurants',chat:'Ask GateBite',mapCard:'Airport map'})){
+for(const [key,title] of Object.entries({browse:'Restaurants',chat:'Ask Dodo',mapCard:'Airport map'})){
  const b=document.createElement('button');b.textContent=title;b.dataset.key=key;b.onclick=()=>{if(key==='browse'&&filter)pickShop(-1);viewPanel(key)};$('shortcuts').append(b)
 }
 function viewPanel(key){

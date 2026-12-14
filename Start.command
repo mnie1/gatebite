@@ -16,7 +16,7 @@ fi
 if ! curl -fsS http://127.0.0.1:11436/api/tags | grep -q 'qwen2.5:1.5b'; then
  echo 'Model missing. Install Ollama and run ollama pull qwen2.5:1.5b to enable recommendations.'
 fi
-if curl -fsS http://127.0.0.1:8776 | grep -q GateBite; then
+if curl -fsS http://127.0.0.1:8776 | grep -q Dodo; then
  open http://127.0.0.1:8776
 else
  (sleep 2; open http://127.0.0.1:8776) &

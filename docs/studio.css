@@ -61,3 +61,7 @@ article,article.pick{border:0;border-top:1px solid var(--stroke);background:none
 #jump button{padding:7px 12px;color:var(--sun);background:#242932}
 #jump button:disabled{background:var(--sun);color:black;opacity:1}
 #shops button .num{display:none}
+
+nav .brand{display:flex;align-items:center;gap:8px;line-height:1.05}
+nav .brand small{display:block;font:500 11px/1.4 system-ui;letter-spacing:0;color:#ffa359;white-space:nowrap}
+@media(max-width:640px){nav .brand small{display:none}nav .brand img{width:34px;height:34px}nav .brand{gap:4px}}

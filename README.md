@@ -1,4 +1,4 @@
-# GateBite
+# Dodo
 
 Airport food ordering prototype for a class presentation. No money changes hands. No airport, store, robot or airline receives your order. Use sample flight and sign-in details. Test profiles, points and orders reside in your browser and do not follow you to another device.
 
