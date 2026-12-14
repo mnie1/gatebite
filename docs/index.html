@@ -319,7 +319,7 @@ function mountRobot(o){
  '<polyline points="'+coords.join(' ')+'" fill="none" stroke="#6289a0" stroke-width="5" stroke-dasharray="6 5"/><polyline id=travelled fill="none" stroke="#00856d" stroke-width="6" stroke-linejoin="round"/>'+
  [start,end].map(([x,y],k)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+(k?'#a7ef67':'#17355b')+'" stroke="#17355b" stroke-width="2"/><text x="'+x+'" y="'+(y+(k?31:-21))+'" text-anchor="middle" font-weight="700" font-size="14" fill="#142642">'+(k?'Gate '+o.gate:'Kitchen')+'</text>').join('')+
  '<g id=bot><circle r="21" fill="#0a916b" opacity=".18"/><rect x="-16" y="-14" width="32" height="27" rx="9" fill="#142642" stroke="white" stroke-width="2"/><path d="M-8 -5v6M8 -5v6" stroke="#b4f467" stroke-width="4" stroke-linecap="round"/><path d="M-5 6Q0 10 5 6" stroke="white" fill="none"/></g></svg>'+
- '<p id=locationLine style="margin:10px 0;font-size:14px"></p><div class=row><small>Playback speed</small><div id=speeds></div></div><div class=row style="margin-top:10px"><small>Preset route · Simulated ETA</small><button class=ghost id=dispatch>Skip to dispatch</button></div>'
+ '<p id=locationLine style="margin:10px 0;font-size:14px"></p><div class=row><small>Playback speed</small><div id=speeds></div></div><div class=row style="margin-top:10px"><small>Preset route · Simulated ETA</small><button class=ghost id=dispatch>Skip to dispatch</button></div><button id=arrive style="width:100%;margin-top:12px">Skip to arrival</button><p id=arrivalNote role=status style="margin-top:10px"></p>'
  $('live').insertBefore(box,$('live').querySelector('.boarding'))
  for(const speed of [1,10,30,60]){
  const b=document.createElement('button');b.textContent=speed+'×';b.style='padding:7px 10px;margin-left:4px'
@@ -335,6 +335,13 @@ function mountRobot(o){
      o.anchor=now;o.offset=duration-transitTime;save();tick()
    }
  }
+ $('arrive').onclick=()=>{
+   if(!o.preview&&data.live?.code!==o.code)return
+   o.offset=duration;o.anchor=Date.now()
+   if(!o.preview)save()
+   tick()
+   if(!o.preview)$('collect').scrollIntoView({block:'center'})
+ }
  updateRobot=()=>{
  const now=Date.now(),total=o.eta*60000,used=elapsed(o,now),left=Math.max(0,total-used),speed=o.speed||1
  const travel=transitTime;$('dispatch').hidden=left<=travel
@@ -349,8 +356,11 @@ function mountRobot(o){
  $('locationLine').textContent=!left&&o.preview?'Preview complete · Gate '+o.gate:!left?'Collect at Gate '+o.gate+' with your QR pass.':left>travel?'Waiting at '+o.shop+' · Pickup at Gate '+o.gate:remote(o.airport)?'In transit to Gate '+o.gate:'Near Gate '+near+' · Heading to Gate '+o.gate
  $('stage').textContent=phase
  $('bar').value=Math.min(100,100*used/total)
+ $('arrive').hidden=!left
+ const note=o.preview?'Preview only. Place a simulated order to try pickup.':left?'Pickup unlocks when Dodo arrives. Skip ahead to try it now.':'Your order is ready. Confirm pickup below the QR code.'
+ if($('arrivalNote').textContent!==note)$('arrivalNote').textContent=note
  $('collect').disabled=left>0
- $('collect').textContent=left?'Available on arrival':'Simulate kiosk pickup'
+ $('collect').textContent=left?'Pickup in '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'):'Simulate kiosk pickup'
  for(const b of $('speeds').children){b.className=b.textContent===speed+'×'?'':'ghost';b.disabled=!left}
  $('etaClock').textContent=new Date((o.anchor||o.at)+(total-(o.offset||0))/speed).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
  }
@@ -363,14 +373,14 @@ function renderPass(){
  $('archive').hidden=!!o;$('live').replaceChildren();historyList()
  if(!o)return
  let eta=new Date(o.at+o.eta*60000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})
- $('live').innerHTML='<div class=row><h2>Pickup pass</h2><button id=wallet>＋ Save pass</button></div><div class=boarding><div class=dark><div class=row><b>✈ Dodo</b><small>'+esc(o.flight)+' · '+esc(o.person)+'</small></div><div class="row route">'+o.airport+' <small>──── ✈ ────</small> '+esc(o.dest)+'</div><div class=row><div><small>Terminal</small><h2>'+o.term+'</h2></div><div><small>Pickup gate</small><h2>'+o.gate+'</h2></div><div><small>Est. pickup</small><h2 id=etaClock>'+eta+'</h2></div></div></div><div class=card><div class=row><div><h3>'+o.name+'</h3><small>'+o.shop+' · $'+o.paid+' paid (simulated)</small></div><b id=stage></b></div><progress id=bar max=100></progress><div class=stub><canvas id=qr></canvas><h3>'+o.code+'</h3><p>Scan at Gate '+o.gate+' to collect. No payment due.</p><small>Simulated tracking'+(user?' · +'+o.earned+' points on collection':'')+'</small><br><br><button id=collect>Simulate kiosk pickup</button></div></div></div>'
+ $('live').innerHTML='<div class=row><h2>Pickup pass</h2><button id=wallet>＋ Save pass</button></div><div class=boarding><div class=dark><div class=row><b>✈ Dodo</b><small>'+esc(o.flight)+' · '+esc(o.person)+'</small></div><div class="row route">'+o.airport+' <small>──── ✈ ────</small> '+esc(o.dest)+'</div><div class=row><div><small>Terminal</small><h2>'+o.term+'</h2></div><div><small>Pickup gate</small><h2>'+o.gate+'</h2></div><div><small>Est. pickup</small><h2 id=etaClock>'+eta+'</h2></div></div></div><div class=card><div class=row><div><h3>'+o.name+'</h3><small>'+o.shop+' · $'+o.paid+' paid (simulated)</small></div><b id=stage></b></div><progress id=bar max=100></progress><div class=stub><canvas id=qr></canvas><h3>'+o.code+'</h3><p>Demo pass for Gate '+o.gate+'. Use the button below instead of scanning with your phone.</p><small>Simulated tracking'+(user?' · +'+o.earned+' points on collection':'')+'</small><br><br><button id=collect>Simulate kiosk pickup</button></div></div></div>'
  let qr=qrcode(0,'M');qr.addData('DODO:'+o.code);qr.make()
  const n=qr.getModuleCount(),c=$('qr'),g=c.getContext('2d')
  c.width=c.height=(n+8)*12;g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000'
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))g.fillRect((j+4)*12,(i+4)*12,12,12)
  $('collect').onclick=()=>{
  show('<h2>Collect at Gate '+o.gate+'?</h2><p>This simulates a kiosk scan and closes the order.'+(user?' You earn '+o.earned+' Dodo points.':'')+'</p><button id=confirm>Confirm pickup</button>')
- $('confirm').onclick=()=>{if(data.live?.code!==o.code)return;if(user)data.points+=o.earned;else o.earned=0;data.orders.unshift(o);delete data.live;save();modal.close();renderPass()}
+ $('confirm').onclick=()=>{if(data.live?.code!==o.code)return;if(user)data.points+=o.earned;else o.earned=0;data.orders.unshift(o);delete data.live;save();modal.close();renderPass();$('archive').scrollIntoView({block:'start'})}
  }
  mountRobot(o)
  if(!preview){
